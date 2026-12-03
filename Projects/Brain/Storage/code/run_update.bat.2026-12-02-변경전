@@ -1,0 +1,34 @@
+@echo off
+rem Run by Task Scheduler on weekdays: "run_update.bat 1600" (regular session) and "run_update.bat 2100" (after market, final).
+rem Results go to logs\YYYY-MM-DD.log and Telegram. The PC is shut down only after "run_update.bat 2100 off" (the 2100 scheduled task).
+cd /d "%~dp0.."
+set PYTHONIOENCODING=utf-8
+set SLOT=%1
+if "%SLOT%"=="" set SLOT=2100
+".venv\Scripts\python.exe" -m storage update --slot %SLOT%
+rem on update failure stop here (update already sent the error to Telegram)
+if errorlevel 1 exit /b 1
+rem 1600 only collects. After 2100: program trading (today, final values after 20:00), then cloud upload once, then month-end backup.
+rem A failure of the program step is reported to Telegram by the command itself and must not block the upload or the backup.
+rem After 1600: build the diary (surge_auto, today). A failure here must not matter to collection.
+if "%SLOT%"=="2100" goto :after2100
+call :diary
+exit /b 0
+:after2100
+".venv\Scripts\python.exe" -m storage program
+rem Flow indicators (investor / foreign holding / short selling / loan), about 1 hour. A failure here must not block the upload either.
+".venv\Scripts\python.exe" -m storage flow
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0after_update.ps1" -Final
+rem After 2100 everything: run surge_auto again to fill what 1600 could not (investor/program data is final only now).
+call :diary
+rem Scheduler passes "2100 off": shut the PC down 2 minutes after everything is done (cancel: shutdown /a). Manual runs without "off" never shut down. If update failed we exited above, so the PC stays on.
+if /i "%2"=="off" shutdown /s /t 120 /c "storage 2100 finished: shutting down (cancel: shutdown /a)"
+exit /b 0
+
+:diary
+rem Diary (assistant\surge). Fills blanks only, never overwrites user input. Obsidian sync off. Log: logs\surge_auto.log
+pushd "C:\Users\Jinwo\Documents\assistant\surge"
+echo ===== %date% %time% slot %SLOT% >> "C:\Users\Jinwo\Documents\storage\logs\surge_auto.log"
+"C:\Users\Jinwo\Documents\storage\.venv\Scripts\python.exe" surge_auto.py --once --no-obsidian >> "C:\Users\Jinwo\Documents\storage\logs\surge_auto.log" 2>&1
+popd
+exit /b 0

@@ -1,0 +1,126 @@
+<title>마감 브리핑</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap">
+<style>
+:root{--bg:#f4f6f9;--sf:#ffffff;--ink:#121c2b;--mut:#5a687a;--line:#dce2ea;--bar:#2d4b78;--barbg:#e6ebf2;--up:#d1362c;--dn:#2563c9;
+--hot:#d1362c;--lead:#2d4b78;--leadfg:#ffffff;--rise:#f2b84b;--risefg:#3a2a00;--spk:#fbe3e0;--spkfg:#8c1f17;
+--h0:#f4f6f9;--h1:#dfe7f3;--h2:#bccbe3;--h3:#7f9ac4;--h4:#2d4b78;--h3t:#0d1a2e;--h4t:#ffffff;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141d;--sf:#161e2a;--ink:#e8edf5;--mut:#98a5b8;--line:#2a3547;--bar:#6f93c9;--barbg:#202b3b;--up:#ff6b60;--dn:#6ea2ff;
+--hot:#ff6b60;--lead:#6f93c9;--leadfg:#0b1320;--rise:#e0a93a;--risefg:#1c1400;--spk:#3a1d1b;--spkfg:#ffb3ab;
+--h0:#0e141d;--h1:#1b2738;--h2:#273a56;--h3:#42618f;--h4:#6f93c9;--h3t:#e8edf5;--h4t:#0b1320;--warn:#e0a93a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e141d;--sf:#161e2a;--ink:#e8edf5;--mut:#98a5b8;--line:#2a3547;--bar:#6f93c9;--barbg:#202b3b;--up:#ff6b60;--dn:#6ea2ff;
+--hot:#ff6b60;--lead:#6f93c9;--leadfg:#0b1320;--rise:#e0a93a;--risefg:#1c1400;--spk:#3a1d1b;--spkfg:#ffb3ab;
+--h0:#0e141d;--h1:#1b2738;--h2:#273a56;--h3:#42618f;--h4:#6f93c9;--h3t:#e8edf5;--h4t:#0b1320;--warn:#e0a93a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;font-variant-numeric:tabular-nums}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header .eb{font-size:13px;color:var(--mut);letter-spacing:.04em;margin:0 0 6px}
+h1{font-size:32px;line-height:1.2;margin:0;font-weight:900;text-wrap:balance}
+h2{font-size:18px;margin:0 0 4px;font-weight:700;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+h2 .no{color:var(--bar);font-weight:900}
+.lead2{color:var(--mut);font-size:13.5px;margin:0 0 12px}
+section{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.badge{font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px;background:var(--barbg);color:var(--mut)}
+.sum{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sum li{padding-left:14px;border-left:3px solid var(--bar);font-size:15px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.kv div{background:var(--barbg);border-radius:8px;padding:10px;min-width:0}
+.kv small{display:block;color:var(--mut);font-size:12px}.kv b{font-size:16px;display:block}
+.row{padding:10px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.rh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.gname{font-weight:700}.val{font-weight:600}
+.track{height:10px;background:var(--barbg);border-radius:5px;overflow:hidden;margin:6px 0}
+.track i{display:block;height:100%;background:var(--bar);border-radius:5px}
+.sub{margin:0;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.up{color:var(--up);font-weight:600}.dn{color:var(--dn);font-weight:600}
+.scroll{overflow-x:auto}
+table.heat{border-collapse:separate;border-spacing:3px;width:100%;min-width:340px}
+.heat th{font-weight:600;font-size:12px;color:var(--mut);text-align:center;padding:2px}
+.heat th[scope=row]{text-align:left;color:var(--ink);font-size:13px;white-space:nowrap;padding-right:6px}
+.heat td{text-align:center;border-radius:5px;padding:5px 2px;min-width:44px;line-height:1.2}
+.heat td b{display:block;font-size:15px}.heat td small{display:block;font-size:11px;color:var(--up);height:13px;font-weight:600}
+.l0{background:var(--h0);color:var(--mut)}.l1{background:var(--h1)}.l2{background:var(--h2)}
+.l3{background:var(--h3);color:var(--h3t)}.l3 small{color:var(--h3t)}.l4{background:var(--h4);color:var(--h4t)}.l4 small{color:var(--h4t)}
+.tg{font-style:normal;font-size:11px;font-weight:700;border-radius:4px;padding:1px 5px;margin-left:6px}
+.t-lead{background:var(--lead);color:var(--leadfg)}.t-rise{background:var(--rise);color:var(--risefg)}.t-spk{background:var(--spk);color:var(--spkfg)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin:10px 0 0;align-items:center}
+.legend span.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+ul.new{list-style:none;margin:0;padding:0}
+ul.new li{display:grid;grid-template-columns:1fr auto auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}
+ul.new li:first-child{border-top:0}
+.nm{font-weight:700}.rk{color:var(--mut);font-size:13px;text-align:right}.gt{color:var(--mut);font-size:12.5px;grid-column:1}.am{color:var(--mut);font-size:12.5px;grid-column:2/4;text-align:right}
+ul.iss{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+ul.iss p{margin:2px 0 0;color:var(--mut);font-size:14px}
+ul.pts{margin:0 0 10px;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.gap{color:var(--warn);font-size:13px;margin:8px 0 0}
+.src{font-size:12.5px;color:var(--mut);margin:10px 0 0;overflow-wrap:anywhere}
+a{color:var(--dn)}
+.memo{border:1px dashed var(--line);border-radius:8px;padding:12px;color:var(--mut);font-size:14px;margin-top:8px}
+.cal{width:100%;border-collapse:collapse;font-size:14px}.cal td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}.cal td:first-child{white-space:nowrap;color:var(--mut);padding-right:10px}
+.notes{font-size:13px;color:var(--mut)}.notes ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+@media (max-width:480px){h1{font-size:27px}section{padding:15px 13px}.kv{grid-template-columns:1fr}}
+
+.story{background:var(--sf);border:1px solid var(--line);border-left:4px solid var(--bar);border-radius:10px;padding:18px 18px 14px}
+.story h2{margin-bottom:8px}
+.story p{margin:0 0 10px;font-size:16px;line-height:1.75}
+.story .note{font-size:12.5px;color:var(--mut);margin:0}
+.tl{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tl li{background:var(--barbg);border-radius:8px;padding:9px 10px;font-size:13.5px;min-width:0}
+.tl b{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.watch{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.tt{width:100%;border-collapse:collapse;font-size:14px}.tt td,.tt th{padding:6px 6px;border-top:1px solid var(--line);text-align:left}
+.tt th{font-size:12px;color:var(--mut);font-weight:600;border-top:0}
+.tt td.r,.tt th.r{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sm2{font-size:12.5px;color:var(--mut);margin:6px 0 0}
+@media (max-width:600px){.tl{grid-template-columns:1fr}.two{grid-template-columns:1fr}.story p{font-size:15.5px}}
+</style>
+<main>
+<header><p class="eb">2026-12-01 (화) 마감 · 샘플 (시트 수집 완료 기준)</p><h1>마감 브리핑</h1></header>
+
+<div class="story"><h2>오늘 시장 이야기</h2>
+<p>12월 첫 거래일, 코스피는 <b>5,284.58(+1.21%)로 4거래일 연속 올랐습니다.</b> 미국 반도체 급등과 11월 수출 호조 소식 속에 장중 5,393까지(+3.29%) 올랐다가, 오후에 차익실현 매물이 나오며 상승폭이 줄었습니다.</p>
+<p><b>큰돈은 반도체 대형주에 몰렸습니다.</b> 거래대금 상위 30의 78%가 반도체·부품이었고, 외국인은 삼성전자(+6,019)와 SK하이닉스(+1,466)를 샀고, 기관은 SK하이닉스를 5,905 팔았습니다(시트 값, 단위는 억 원으로 추정). 외국인은 코스피에서 약 1조 원을 순매수했습니다.</p>
+<p><b>코스닥은 -0.66%로 내렸는데 개별 종목은 폭발했습니다.</b> 급등 재료는 크게 셋입니다. ① 스페이스X 우주 데이터센터에 블룸에너지 연료전지 공급 소식에 <b>연료전지(SOFC)</b> 종목이 상한가·급등, ② "중국 로봇 수출 통제 반사이익 기대"(텔레그램 문구)와 삼성전자 휴머노이드 기대에 <b>로봇</b> 종목 급등, ③ 거래소의 <b>상장폐지 요건(시가총액 미달) 완화 결정</b>이 언급된 소형주 8종목(텔레그램 기준). 직전 이틀(11-27, 11-30)에 24~25종목씩 나오던 반도체 쪽 급등은 오늘 2종목으로 줄었습니다.</p>
+<p><b>한 줄 요약:</b> 큰돈은 반도체 대형주와 외국인이 끌었고, 소형주는 테마와 제도 재료로 따로 움직인 장이었습니다.</p>
+<p class="note">위 연결은 시트 숫자와 기사·텔레그램 문구를 이은 제 해석입니다. "중국 로봇 수출 통제"와 "상장폐지 요건 완화"는 이번에 기사로 확인하지 못했고 텔레그램 문구 기준입니다.</p>
+<ul class="tl"><li><b>① 개장~장중</b>미국 반도체 급등 영향으로 5,393까지 상승(+3.29%)</li><li><b>② 오후</b>차익실현으로 상승폭 축소. 코스닥은 -0.66%</li><li><b>③ 마감</b>코스피 5,284.58(+1.21%), 외국인 약 1조 순매수</li></ul></div>
+
+<section><h2><span class="no">1</span>오늘 시장을 이끈 주도 테마와 관련주 <span class="badge">시트</span></h2><table class="tt"><tr><th>주도 테마</th><th class="r">상위 30 안</th><th>관련주(순위)</th></tr><tr><td><b>반도체·부품</b></td><td class="r">8종목 · 12.28조</td><td>SK하이닉스(1위 2.96%), 삼성전자(2위 1.94%), 삼성전기(3위 4.81%)</td></tr><tr><td><b>보안·양자</b></td><td class="r">4종목 · 7,484억</td><td>엑스게이트(5위 5.93%), 아이씨티케이(9위 22.63%), 안랩(13위 4.35%)</td></tr><tr><td><b>로봇·피지컬AI</b></td><td class="r">4종목 · 6,230억</td><td>에이엘로봇(8위 16.01%), 레인보우로보틱스(11위 2.08%), 로보티즈(23위 0.16%)</td></tr><tr><td><b>전력설비·원전</b><i class=tg style=background:var(--rise);color:var(--risefg)>부상</i></td><td class="r">4종목 · 5,313억</td><td>LS ELECTRIC(14위 9.03%), 두산에너빌리티(17위 4.24%), 효성중공업(24위 6.53%)</td></tr></table>
+<p class="sm2">최근 5거래일 기준 주도(5일 중 4일 이상 상위 30에 2종목↑·급등 3일↑·거래대금 5천억↑ 3일)와 부상 판정입니다. 섹터 이름과 기준은 제가 정했습니다.</p>
+<h3 style="font-size:14px;margin:14px 0 4px">급등은 많았지만 돈은 약했던 테마</h3><table class="tt"><tr><td><b>2차전지·ESS</b></td><td class="r">급등 4종목</td><td>케이지에이 29.95%, 비나텍 24.05%, 대성하이텍 15.8%, 한빛레이저 15.16%</td></tr><tr><td><b>수소·연료전지</b></td><td class="r">급등 4종목</td><td>아모센스 29.82%, 비나텍 24.05%, 티앤이코리아 17.87%, 두산퓨얼셀 11.9%</td></tr><tr><td><b>제약·바이오</b></td><td class="r">급등 3종목</td><td>젬백스 29.93%, 엑셀세라퓨틱스 12.55%, 뷰노 10.99%</td></tr><tr><td><b>우주항공</b></td><td class="r">급등 3종목</td><td>하나에어로 29.96%, 한컴 19.36%, 티앤이코리아 17.87%</td></tr></table>
+<div class="scroll" style="margin-top:12px"><table class="heat"><thead><tr><th></th><th>11-25</th><th>11-26</th><th>11-27</th><th>11-30</th><th>12-01</th></tr></thead><tbody><tr><th scope="row">반도체·부품<em class="tg t-lead">주도</em></th><td class="l4"><b>10</b><small></small></td><td class="l4"><b>8</b><small>▲2</small></td><td class="l4"><b>9</b><small>▲25</small></td><td class="l4"><b>8</b><small>▲24</small></td><td class="l4"><b>8</b><small>▲2</small></td></tr><tr><th scope="row">보안·양자<em class="tg t-lead">주도</em></th><td class="l3"><b>3</b><small>▲6</small></td><td class="l2"><b>2</b><small></small></td><td class="l2"><b>3</b><small>▲5</small></td><td class="l3"><b>3</b><small>▲15</small></td><td class="l3"><b>4</b><small>▲3</small></td></tr><tr><th scope="row">로봇·피지컬AI<em class="tg t-lead">주도</em></th><td class="l3"><b>5</b><small></small></td><td class="l1"><b>2</b><small>▲1</small></td><td class="l3"><b>5</b><small>▲22</small></td><td class="l3"><b>6</b><small>▲12</small></td><td class="l3"><b>4</b><small>▲4</small></td></tr><tr><th scope="row">전력설비·원전<em class="tg t-rise">부상</em></th><td class="l0"><b>·</b><small></small></td><td class="l1"><b>1</b><small>▲1</small></td><td class="l1"><b>1</b><small>▲2</small></td><td class="l2"><b>2</b><small>▲4</small></td><td class="l3"><b>4</b><small>▲1</small></td></tr><tr><th scope="row">2차전지·ESS<em class="tg t-spk">급등 위주</em></th><td class="l4"><b>2</b><small></small></td><td class="l2"><b>1</b><small>▲4</small></td><td class="l2"><b>1</b><small>▲15</small></td><td class="l2"><b>1</b><small>▲2</small></td><td class="l2"><b>2</b><small>▲4</small></td></tr><tr><th scope="row">조선·플랜트</th><td class="l0"><b>·</b><small></small></td><td class="l1"><b>1</b><small></small></td><td class="l1"><b>1</b><small>▲1</small></td><td class="l0"><b>·</b><small></small></td><td class="l2"><b>2</b><small>▲1</small></td></tr><tr><th scope="row">제약·바이오<em class="tg t-spk">급등 위주</em></th><td class="l2"><b>3</b><small>▲6</small></td><td class="l1"><b>2</b><small>▲10</small></td><td class="l2"><b>2</b><small>▲18</small></td><td class="l1"><b>1</b><small>▲3</small></td><td class="l2"><b>2</b><small>▲3</small></td></tr><tr><th scope="row">소비재<em class="tg t-spk">급등 위주</em></th><td class="l2"><b>2</b><small>▲11</small></td><td class="l1"><b>1</b><small>▲6</small></td><td class="l2"><b>1</b><small></small></td><td class="l0"><b>·</b><small>▲5</small></td><td class="l1"><b>1</b><small>▲1</small></td></tr><tr><th scope="row">금융</th><td class="l1"><b>1</b><small></small></td><td class="l1"><b>1</b><small></small></td><td class="l1"><b>1</b><small></small></td><td class="l2"><b>1</b><small>▲1</small></td><td class="l1"><b>1</b><small></small></td></tr><tr><th scope="row">자동차</th><td class="l1"><b>2</b><small></small></td><td class="l2"><b>2</b><small>▲2</small></td><td class="l1"><b>1</b><small>▲7</small></td><td class="l2"><b>2</b><small>▲5</small></td><td class="l1"><b>1</b><small></small></td></tr><tr><th scope="row">AI·데이터센터</th><td class="l1"><b>1</b><small></small></td><td class="l1"><b>1</b><small></small></td><td class="l0"><b>·</b><small>▲3</small></td><td class="l1"><b>1</b><small></small></td><td class="l0"><b>·</b><small>▲2</small></td></tr><tr><th scope="row">우주항공<em class="tg t-spk">급등 위주</em></th><td class="l0"><b>·</b><small>▲1</small></td><td class="l2"><b>2</b><small>▲6</small></td><td class="l1"><b>2</b><small>▲5</small></td><td class="l0"><b>·</b><small>▲2</small></td><td class="l0"><b>·</b><small>▲3</small></td></tr><tr><th scope="row">수소·연료전지<em class="tg t-spk">급등 위주</em></th><td class="l0"><b>·</b><small></small></td><td class="l0"><b>·</b><small>▲2</small></td><td class="l0"><b>·</b><small>▲4</small></td><td class="l0"><b>·</b><small>▲3</small></td><td class="l0"><b>·</b><small>▲4</small></td></tr><tr><th scope="row">미분류</th><td class="l0"><b>·</b><small>▲13</small></td><td class="l1"><b>2</b><small>▲13</small></td><td class="l1"><b>1</b><small>▲167</small></td><td class="l3"><b>5</b><small>▲56</small></td><td class="l2"><b>2</b><small>▲18</small></td></tr></tbody></table></div>
+<p class="sm2">큰 숫자는 상위 30에 든 종목 수, 빨간 ▲는 10%↑ 급등 수, 진한 색은 거래대금 큼.</p>
+<p class="src">출처: 시트 amount의 거래대금상위·이력·종목 탭</p></section>
+
+<section><h2><span class="no">2</span>시장에 영향을 준 주요 뉴스 <span class="badge">검색</span></h2><ul class="watch">
+<li><b>외국인 약 1조 원 순매수, 반도체 대형주 강세</b>가 지수를 끌었습니다. 증권가는 AI 밸류체인 전반으로 매수가 들어왔다고 설명했고, 11월 수출이 역대 최대 수준이었다는 점이 배경으로 언급됐습니다. 코스닥은 외국인이 1,435억 원 샀는데도 기관·개인 매도로 -0.66%.</li>
+<li><b>스페이스X 연료전지 추진 소식:</b> AI 데이터센터 전력원으로 연료전지를 쓴다는 소식에 비나텍 +24.05%, 티앤이코리아 +17.87%.</li>
+<li><b>삼성전자 휴머노이드 기대감</b>에 로봇주 급등(아이로보틱스 상한가, 에이엘로봇 +12.79%). 공시 없는 급등이라 과열을 경계하라는 의견도 있었습니다.</li>
+<li><b>삼성중공업 LNG운반선 3,326억 원 수주 공시</b>로 조선 관련주가 올랐습니다.</li></ul>
+<p class="gap">확인하지 못함: 거래소 상장폐지 요건 완화 기사, "중국 로봇 수출 통제" 소식(7월 미국의 중국산 로봇 규제 기사만 나옴).</p>
+<p class="src">출처: <a href="https://www.viva100.com/article/20261201501137" target="_blank" rel="noopener">브릿지경제</a> · <a href="https://www.sisajournal-e.com/news/articleView.html?idxno=425460" target="_blank" rel="noopener">시사저널e</a> · <a href="https://www.gukjenews.com/news/articleView.html?idxno=3768911" target="_blank" rel="noopener">국제뉴스</a> · <a href="https://www.sisamagazine.co.kr/article/1000000001250" target="_blank" rel="noopener">시사매거진</a> · <a href="https://news.jkn.co.kr/post/1137625" target="_blank" rel="noopener">재경일보</a> · <a href="https://news.jkn.co.kr/post/1138474" target="_blank" rel="noopener">재경일보</a></p></section>
+
+<section><h2><span class="no">3</span>프로그램·기관·외인 상위 <span class="badge">시트</span></h2><div class="two"><div><h3 style="font-size:14px;margin:0 0 4px">외국인 순매수 상위</h3><table class="tt"><tr><td>삼성전자</td><td class="r"><span class="up">+6,019</span></td></tr><tr><td>SK하이닉스</td><td class="r"><span class="up">+1,466</span></td></tr><tr><td>삼성전기</td><td class="r"><span class="up">+1,024</span></td></tr><tr><td>KB금융</td><td class="r"><span class="up">+270</span></td></tr><tr><td>로보티즈</td><td class="r"><span class="up">+249</span></td></tr></table><h3 style="font-size:13px;margin:8px 0 4px;color:var(--mut)">순매도 상위</h3><table class="tt"><tr><td>SK스퀘어</td><td class="r"><span class="dn">-287</span></td></tr><tr><td>현대모비스</td><td class="r"><span class="dn">-164</span></td></tr><tr><td>지니언스</td><td class="r"><span class="dn">-114</span></td></tr></table></div><div><h3 style="font-size:14px;margin:0 0 4px">기관 순매수 상위</h3><table class="tt"><tr><td>SK스퀘어</td><td class="r"><span class="up">+1,010</span></td></tr><tr><td>삼성전기</td><td class="r"><span class="up">+898</span></td></tr><tr><td>삼성SDI</td><td class="r"><span class="up">+415</span></td></tr><tr><td>LS ELECTRIC</td><td class="r"><span class="up">+268</span></td></tr><tr><td>효성중공업</td><td class="r"><span class="up">+256</span></td></tr></table><h3 style="font-size:13px;margin:8px 0 4px;color:var(--mut)">순매도 상위</h3><table class="tt"><tr><td>SK하이닉스</td><td class="r"><span class="dn">-5,905</span></td></tr><tr><td>삼성바이오로직스</td><td class="r"><span class="dn">-582</span></td></tr><tr><td>삼성전자</td><td class="r"><span class="dn">-408</span></td></tr></table></div></div><div style="margin-top:14px"><div><h3 style="font-size:14px;margin:0 0 4px">프로그램 순매수 상위</h3><table class="tt"><tr><td>삼성전자</td><td class="r"><span class="up">+2,779</span></td></tr><tr><td>삼성전기</td><td class="r"><span class="up">+965</span></td></tr><tr><td>하나금융지주</td><td class="r"><span class="up">+340</span></td></tr><tr><td>KB금융</td><td class="r"><span class="up">+291</span></td></tr><tr><td>레인보우로보틱스</td><td class="r"><span class="up">+284</span></td></tr></table><h3 style="font-size:13px;margin:8px 0 4px;color:var(--mut)">순매도 상위</h3><table class="tt"><tr><td>SK하이닉스</td><td class="r"><span class="dn">-2,064</span></td></tr><tr><td>SK스퀘어</td><td class="r"><span class="dn">-320</span></td></tr><tr><td>HD현대일렉트릭</td><td class="r"><span class="dn">-299</span></td></tr></table></div></div>
+<p class="sm2">범위: 거래대금 상위 30과 10%↑ 급등 종목을 합친 80종목 안에서의 순위입니다. <b>시장 전체 상위가 아닙니다.</b> 시트 단위는 억 원으로 보이지만 확인하지 못했습니다. 이 79종목 합계는 외국인 +9,145, 기관 -3,529입니다.</p>
+<p class="src">출처: 시트 거래대금상위·이력 탭의 foreign·inst·program 칸 · 코스피 전체 수급 기사 <a href="https://m.news.nate.com/view/20261201n26794" target="_blank" rel="noopener">네이트뉴스</a> · <a href="https://futurechosun.com/archives/168389" target="_blank" rel="noopener">더나은미래</a> · <a href="https://m.news.nate.com/view/20261201n26998" target="_blank" rel="noopener">네이트뉴스(마감시황)</a></p></section>
+
+<section><h2><span class="no">4</span>거래대금 상위에 새로 들어온 종목 <span class="badge">시트</span></h2><table class="tt"><tr><th>종목</th><th class="r">순위</th><th class="r">등락률</th><th>섹터</th><th class="r">거래대금</th></tr><tr><td><b>에이엘로봇</b></td><td class="r">8위</td><td class="r"><span class="up">+16.01%</span></td><td>로봇·피지컬AI</td><td class="r">2,135억</td></tr><tr><td><b>아이씨티케이</b></td><td class="r">9위</td><td class="r"><span class="up">+22.63%</span></td><td>보안·양자</td><td class="r">1,826억</td></tr><tr><td><b>에이피알</b></td><td class="r">12위</td><td class="r"><span class="up">+7.00%</span></td><td>소비재</td><td class="r">1,631억</td></tr><tr><td><b>LS ELECTRIC</b></td><td class="r">14위</td><td class="r"><span class="up">+9.03%</span></td><td>전력설비·원전</td><td class="r">1,537억</td></tr><tr><td><b>삼성중공업</b></td><td class="r">15위</td><td class="r"><span class="up">+8.63%</span></td><td>조선·플랜트</td><td class="r">1,479억</td></tr><tr><td><b>대덕전자</b></td><td class="r">20위</td><td class="r"><span class="up">+4.96%</span></td><td>반도체·부품</td><td class="r">1,360억</td></tr><tr><td><b>삼성바이오로직스</b></td><td class="r">25위</td><td class="r"><span class="dn">-2.97%</span></td><td>제약·바이오</td><td class="r">1,237억</td></tr><tr><td><b>HD현대일렉트릭</b></td><td class="r">29위</td><td class="r"><span class="up">+8.72%</span></td><td>전력설비·원전</td><td class="r">1,116억</td></tr><tr><td><b>삼성E&amp;A</b></td><td class="r">30위</td><td class="r"><span class="dn">-1.79%</span></td><td>조선·플랜트</td><td class="r">1,046억</td></tr><tr><td><b>비나텍</b></td><td class="r">30위</td><td class="r"><span class="up">+28.27%</span></td><td>2차전지·ESS</td><td class="r">1,083억</td></tr></table>
+<p class="sm2">전 거래일(11-30) 상위 30에 없던 10종목. 전력설비(LS ELECTRIC, HD현대일렉트릭)와 조선(삼성중공업, 삼성E&amp;A)이 눈에 띕니다.</p></section>
+
+<section><h2><span class="no">5</span>텔레그램 이슈 정리 <span class="badge">시트</span></h2><ul class="watch">
+<li><b>연료전지·우주 전력:</b> 미국 블룸에너지(+18.03%)와 스페이스X 우주 데이터센터 전력 공급 소식. 아모센스 상한가, 비나텍·티앤이코리아·두산퓨얼셀(480억 원 유지보수계약) 급등.</li>
+<li><b>로봇:</b> "중국 로봇 수출 통제 속 한국 로봇기업 반사이익 기대"(기사 미확인). 아이로보틱스 상한가, 에이엘로봇·해성에어로보틱스 급등, 대성하이텍은 휴머노이드 로봇손 부품 주목.</li>
+<li><b>상장폐지 요건 완화:</b> "시가총액 미달 상장폐지 요건 완화 결정 모멘텀"이 언급된 소형주 8종목 상한가·급등(프롬바이오, 더코디, 유니온머티리얼, 세림B&amp;G, SG글로벌, 앱튼, 에이전트AI, 유니온). 기사 미확인.</li>
+<li><b>우주항공:</b> 하나에어로 상한가(대만 에버그린항공우주로부터 보잉 차세대 여객기 생산 장비 수주), 한컴 200억 원 자사주 소각.</li>
+<li><b>AI 데이터센터:</b> 엠젠솔루션 1.25조 원 폐광산 지하 AI 데이터센터 MOU, 자이에스앤디 GS그룹·앤트로픽 동해 데이터센터 협의 소식, 옵토닉스 HVDC용 광섬유 전류센서 시제품.</li>
+<li><b>전력설비·조선:</b> 산일전기는 11월 수출 호조와 미국 송전망 법안 표결 기대, 에스엔시스는 삼성중공업 등 공급계약과 MASGA 협력 기대.</li>
+<li><b>기타:</b> 보안주는 연이은 해킹 사태(아우토크립트), 남북경협은 김정은 중국 방문과 북미 정상회담 가능성(인디에프).</li></ul>
+<p class="gap">텔레그램 문구는 제가 간추린 것이고, 글이 없는 종목은 뺐습니다(80종목 중 41종목에 글 있음). 기사로 교차 확인한 것은 연료전지(스페이스X)와 로봇(삼성 휴머노이드) 일부뿐입니다.</p>
+<p class="src">출처: 시트 이력 탭 telegram 칸</p></section>
+
+<section class="notes"><h2>자료와 한계</h2><ul>
+<li>숫자는 시트(amount), 설명은 웹 검색과 시트의 텔레그램 글입니다. 시트는 읽기만 했습니다.</li>
+<li>"오늘 시장 이야기"의 인과 연결, 섹터 이름, 주도·부상 기준은 제가 정한 것입니다. 투자 권유가 아닙니다.</li>
+<li>수급 상위는 상위 30과 급등 종목 안에서의 순위입니다. 시장 전체 순매수·프로그램 상위는 키움 조회(ka10131, ka90009)로 시험이 필요합니다.</li></ul></section>
+</main>

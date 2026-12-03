@@ -1,0 +1,124 @@
+<title>마감 브리핑 12-02</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap">
+<style>
+:root{--bg:#f4f6f9;--sf:#ffffff;--ink:#121c2b;--mut:#5a687a;--line:#dce2ea;--bar:#2d4b78;--barbg:#e6ebf2;--up:#d1362c;--dn:#2563c9;
+--hot:#d1362c;--lead:#2d4b78;--leadfg:#ffffff;--rise:#f2b84b;--risefg:#3a2a00;--spk:#fbe3e0;--spkfg:#8c1f17;
+--h0:#f4f6f9;--h1:#dfe7f3;--h2:#bccbe3;--h3:#7f9ac4;--h4:#2d4b78;--h3t:#0d1a2e;--h4t:#ffffff;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141d;--sf:#161e2a;--ink:#e8edf5;--mut:#98a5b8;--line:#2a3547;--bar:#6f93c9;--barbg:#202b3b;--up:#ff6b60;--dn:#6ea2ff;
+--hot:#ff6b60;--lead:#6f93c9;--leadfg:#0b1320;--rise:#e0a93a;--risefg:#1c1400;--spk:#3a1d1b;--spkfg:#ffb3ab;
+--h0:#0e141d;--h1:#1b2738;--h2:#273a56;--h3:#42618f;--h4:#6f93c9;--h3t:#e8edf5;--h4t:#0b1320;--warn:#e0a93a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e141d;--sf:#161e2a;--ink:#e8edf5;--mut:#98a5b8;--line:#2a3547;--bar:#6f93c9;--barbg:#202b3b;--up:#ff6b60;--dn:#6ea2ff;
+--hot:#ff6b60;--lead:#6f93c9;--leadfg:#0b1320;--rise:#e0a93a;--risefg:#1c1400;--spk:#3a1d1b;--spkfg:#ffb3ab;
+--h0:#0e141d;--h1:#1b2738;--h2:#273a56;--h3:#42618f;--h4:#6f93c9;--h3t:#e8edf5;--h4t:#0b1320;--warn:#e0a93a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;font-variant-numeric:tabular-nums}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header .eb{font-size:13px;color:var(--mut);letter-spacing:.04em;margin:0 0 6px}
+h1{font-size:32px;line-height:1.2;margin:0;font-weight:900;text-wrap:balance}
+h2{font-size:18px;margin:0 0 4px;font-weight:700;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+h2 .no{color:var(--bar);font-weight:900}
+.lead2{color:var(--mut);font-size:13.5px;margin:0 0 12px}
+section{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.badge{font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px;background:var(--barbg);color:var(--mut)}
+.sum{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sum li{padding-left:14px;border-left:3px solid var(--bar);font-size:15px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.kv div{background:var(--barbg);border-radius:8px;padding:10px;min-width:0}
+.kv small{display:block;color:var(--mut);font-size:12px}.kv b{font-size:16px;display:block}
+.row{padding:10px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.rh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.gname{font-weight:700}.val{font-weight:600}
+.track{height:10px;background:var(--barbg);border-radius:5px;overflow:hidden;margin:6px 0}
+.track i{display:block;height:100%;background:var(--bar);border-radius:5px}
+.sub{margin:0;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.up{color:var(--up);font-weight:600}.dn{color:var(--dn);font-weight:600}
+.scroll{overflow-x:auto}
+table.heat{border-collapse:separate;border-spacing:3px;width:100%;min-width:340px}
+.heat th{font-weight:600;font-size:12px;color:var(--mut);text-align:center;padding:2px}
+.heat th[scope=row]{text-align:left;color:var(--ink);font-size:13px;white-space:nowrap;padding-right:6px}
+.heat td{text-align:center;border-radius:5px;padding:5px 2px;min-width:44px;line-height:1.2}
+.heat td b{display:block;font-size:15px}.heat td small{display:block;font-size:11px;color:var(--up);height:13px;font-weight:600}
+.l0{background:var(--h0);color:var(--mut)}.l1{background:var(--h1)}.l2{background:var(--h2)}
+.l3{background:var(--h3);color:var(--h3t)}.l3 small{color:var(--h3t)}.l4{background:var(--h4);color:var(--h4t)}.l4 small{color:var(--h4t)}
+.tg{font-style:normal;font-size:11px;font-weight:700;border-radius:4px;padding:1px 5px;margin-left:6px}
+.t-lead{background:var(--lead);color:var(--leadfg)}.t-rise{background:var(--rise);color:var(--risefg)}.t-spk{background:var(--spk);color:var(--spkfg)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin:10px 0 0;align-items:center}
+.legend span.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+ul.new{list-style:none;margin:0;padding:0}
+ul.new li{display:grid;grid-template-columns:1fr auto auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}
+ul.new li:first-child{border-top:0}
+.nm{font-weight:700}.rk{color:var(--mut);font-size:13px;text-align:right}.gt{color:var(--mut);font-size:12.5px;grid-column:1}.am{color:var(--mut);font-size:12.5px;grid-column:2/4;text-align:right}
+ul.iss{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+ul.iss p{margin:2px 0 0;color:var(--mut);font-size:14px}
+ul.pts{margin:0 0 10px;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.gap{color:var(--warn);font-size:13px;margin:8px 0 0}
+.src{font-size:12.5px;color:var(--mut);margin:10px 0 0;overflow-wrap:anywhere}
+a{color:var(--dn)}
+.memo{border:1px dashed var(--line);border-radius:8px;padding:12px;color:var(--mut);font-size:14px;margin-top:8px}
+.cal{width:100%;border-collapse:collapse;font-size:14px}.cal td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}.cal td:first-child{white-space:nowrap;color:var(--mut);padding-right:10px}
+.notes{font-size:13px;color:var(--mut)}.notes ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+@media (max-width:480px){h1{font-size:27px}section{padding:15px 13px}.kv{grid-template-columns:1fr}}
+
+.story{background:var(--sf);border:1px solid var(--line);border-left:4px solid var(--bar);border-radius:10px;padding:18px 18px 14px}
+.story h2{margin-bottom:8px}
+.story p{margin:0 0 10px;font-size:16px;line-height:1.75}
+.story .note{font-size:12.5px;color:var(--mut);margin:0}
+.tl{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tl li{background:var(--barbg);border-radius:8px;padding:9px 10px;font-size:13.5px;min-width:0}
+.tl b{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.watch{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.tt{width:100%;border-collapse:collapse;font-size:14px}.tt td,.tt th{padding:6px 6px;border-top:1px solid var(--line);text-align:left}
+.tt th{font-size:12px;color:var(--mut);font-weight:600;border-top:0}
+.tt td.r,.tt th.r{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sm2{font-size:12.5px;color:var(--mut);margin:6px 0 0}
+@media (max-width:600px){.tl{grid-template-columns:1fr}.two{grid-template-columns:1fr}.story p{font-size:15.5px}}
+</style>
+<main>
+<header><p class="eb">2026-12-02 (수) 마감 · 저녁 6시 기준 (시트 수급·텔레그램은 집계 전)</p><h1>마감 브리핑</h1></header>
+
+<div class="story"><h2>오늘 시장 이야기</h2>
+<p>코스피는 <b>5,348.86(+1.22%)로 5거래일 연속 올랐습니다.</b> 장중에는 5,461(+3.3%)까지 치솟았다가 오후에 상승분 일부를 반납했습니다. 코스닥은 732.20(+0.07%)로 거의 제자리였고, 장중에 749.84까지 올랐다가 729.75까지 밀릴 만큼 크게 흔들렸습니다.</p>
+<p><b>이번에도 돈과 지수는 외국인과 반도체 대형주였습니다.</b> 외국인이 코스피에서 약 9,540억 원을 순매수했고(집계에 따라 8,056억), 기관은 약 9,951억 원, 개인은 약 8,448억 원을 팔았습니다. 거래대금 상위 30 중 <b>오른 22종목</b>(하락 8종목은 뺐습니다)의 합계는 11.90조로 어제(14.72조)보다 줄었고, 그중 85%(10.08조)가 반도체·부품입니다.</p>
+<p><b>어제와 다른 점은 전력·전선입니다.</b> 거래대금 상위에 새로 들어온 10종목 중 두산, 산일전기이 전력설비·원전으로 분류되고, 시트에 테마가 없는 대원전선(상한가 +29.95%, 5위)과 대한전선도 들어왔습니다(이름 기준으로 전선 업체). 전력설비·원전 섹터는 상위 30 종목 수가 어제 4개에서 오늘 6개로, 거래대금이 5,313억에서 8,497억로 늘었습니다. 판정 기준으로는 이미 이틀 연속 2종목 이상이라 "새로 부상"에서는 빠졌고, 자리를 잡아 가는 중으로 보입니다. 어제 급등하던 로봇·연료전지는 오늘 급등이 각 1종목으로 잠잠했습니다.</p>
+<p><b>이유를 알 수 없는 급등이 많았습니다.</b> 10%↑ 급등 39종목 중 30종목은 테마가 없고, 상한가에 가까운 종목이 6개입니다(선도전기, 석경에이티, 대원전선 등). 텔레그램 글이 아직 집계되지 않아 이유를 붙이지 못했습니다.</p>
+<p><b>한 줄 요약:</b> 어제처럼 외국인과 반도체 대형주가 지수를 끌었고, 오늘은 거기에 전선·전력설비 쪽 상한가가 새로 더해진 장이었습니다.</p>
+<p class="note">위 연결은 시트 숫자와 기사를 이은 제 해석입니다. 전선·전력설비 급등의 이유는 확인하지 못했습니다.</p>
+<ul class="tl"><li><b>① 장중</b>코스피 5,461까지(+3.3%), 코스닥 749.84까지</li><li><b>② 오후</b>상승분 반납, 코스닥은 729.75까지 밀림</li><li><b>③ 마감</b>코스피 5,348.86(+1.22%), 외국인 약 9,540억 순매수</li></ul></div>
+
+<section><h2><span class="no">1</span>오늘 시장을 이끈 주도 테마와 관련주 <span class="badge">시트 + 시세</span></h2><table class="tt"><tr><th>주도 테마</th><th class="r">상위 30 안</th><th>관련주(순위, 정규장 등락률)</th></tr><tr><td><b>반도체·부품</b></td><td class="r">9종목 · 10.08조</td><td>SK하이닉스(1위 +2.46%), 삼성전자(2위 +1.19%), 삼성전기(3위 +5.74%), SK스퀘어(4위 +3.85%)</td></tr></table>
+<p class="sm2"><b>상위 30 중 등락률이 마이너스인 종목은 집계에서 뺐습니다</b>(오늘 8종목: 삼성SDI -2.11%, 성호전자 -15.31%, 안랩 -7.75%, 현대차 -2.32%, 원익홀딩스 -7.80%, 레인보우로보틱스 -4.07%, 하나에어로 -3.89%, 엘앤에프 -10.29%). 0%는 포함합니다. 최근 5거래일 기준 판정이라 섹터 이름과 기준은 제가 정했습니다. 등락률은 야후 정규장 종가 기준이고, 별표(*)는 야후에서 못 찾아 시트 값을 쓴 것입니다.</p>
+<div class="scroll" style="margin-top:12px"><table class="heat"><thead><tr><th></th><th>11-26</th><th>11-27</th><th>11-30</th><th>12-01</th><th>12-02</th></tr></thead><tbody><tr><th scope="row">반도체·부품<em class="tg t-lead">주도</em></th><td class="l4"><b>6</b><small>▲2</small></td><td class="l4"><b>9</b><small>▲25</small></td><td class="l4"><b>8</b><small>▲24</small></td><td class="l4"><b>7</b><small>▲2</small></td><td class="l4"><b>9</b><small>▲2</small></td></tr><tr><th scope="row">전력설비·원전<em class="tg t-spk">급등 위주</em></th><td class="l1"><b>1</b><small>▲1</small></td><td class="l1"><b>1</b><small>▲2</small></td><td class="l2"><b>2</b><small>▲4</small></td><td class="l3"><b>4</b><small>▲1</small></td><td class="l3"><b>6</b><small>▲1</small></td></tr><tr><th scope="row">제약·바이오<em class="tg t-spk">급등 위주</em></th><td class="l1"><b>1</b><small>▲10</small></td><td class="l2"><b>2</b><small>▲18</small></td><td class="l1"><b>1</b><small>▲3</small></td><td class="l1"><b>1</b><small>▲3</small></td><td class="l1"><b>1</b><small>▲1</small></td></tr><tr><th scope="row">2차전지·ESS<em class="tg t-spk">급등 위주</em></th><td class="l2"><b>1</b><small>▲4</small></td><td class="l2"><b>1</b><small>▲15</small></td><td class="l2"><b>1</b><small>▲2</small></td><td class="l2"><b>2</b><small>▲4</small></td><td class="l1"><b>1</b><small>▲1</small></td></tr><tr><th scope="row">보안·양자</th><td class="l2"><b>1</b><small></small></td><td class="l2"><b>3</b><small>▲5</small></td><td class="l3"><b>3</b><small>▲15</small></td><td class="l3"><b>3</b><small>▲3</small></td><td class="l1"><b>1</b><small></small></td></tr><tr><th scope="row">소비재<em class="tg t-spk">급등 위주</em></th><td class="l1"><b>1</b><small>▲6</small></td><td class="l2"><b>1</b><small></small></td><td class="l0"><b>·</b><small>▲5</small></td><td class="l1"><b>1</b><small>▲1</small></td><td class="l0"><b>·</b><small>▲1</small></td></tr><tr><th scope="row">우주항공<em class="tg t-spk">급등 위주</em></th><td class="l1"><b>1</b><small>▲6</small></td><td class="l1"><b>2</b><small>▲5</small></td><td class="l0"><b>·</b><small>▲2</small></td><td class="l0"><b>·</b><small>▲3</small></td><td class="l0"><b>·</b><small>▲1</small></td></tr><tr><th scope="row">로봇·피지컬AI<em class="tg t-spk">급등 위주</em></th><td class="l1"><b>1</b><small>▲1</small></td><td class="l3"><b>5</b><small>▲22</small></td><td class="l3"><b>6</b><small>▲12</small></td><td class="l2"><b>2</b><small>▲4</small></td><td class="l0"><b>·</b><small>▲1</small></td></tr><tr><th scope="row">AI·데이터센터</th><td class="l1"><b>1</b><small></small></td><td class="l0"><b>·</b><small>▲3</small></td><td class="l1"><b>1</b><small></small></td><td class="l0"><b>·</b><small>▲2</small></td><td class="l0"><b>·</b><small></small></td></tr><tr><th scope="row">자동차</th><td class="l0"><b>·</b><small>▲2</small></td><td class="l1"><b>1</b><small>▲7</small></td><td class="l2"><b>2</b><small>▲5</small></td><td class="l0"><b>·</b><small></small></td><td class="l0"><b>·</b><small></small></td></tr><tr><th scope="row">수소·연료전지<em class="tg t-spk">급등 위주</em></th><td class="l0"><b>·</b><small>▲2</small></td><td class="l0"><b>·</b><small>▲4</small></td><td class="l0"><b>·</b><small>▲3</small></td><td class="l0"><b>·</b><small>▲4</small></td><td class="l0"><b>·</b><small>▲1</small></td></tr><tr><th scope="row">조선·플랜트</th><td class="l0"><b>·</b><small></small></td><td class="l1"><b>1</b><small>▲1</small></td><td class="l0"><b>·</b><small></small></td><td class="l1"><b>1</b><small>▲1</small></td><td class="l0"><b>·</b><small></small></td></tr><tr><th scope="row">금융</th><td class="l0"><b>·</b><small></small></td><td class="l0"><b>·</b><small></small></td><td class="l2"><b>1</b><small>▲1</small></td><td class="l1"><b>1</b><small></small></td><td class="l0"><b>·</b><small></small></td></tr><tr><th scope="row">미분류</th><td class="l0"><b>·</b><small>▲13</small></td><td class="l1"><b>1</b><small>▲167</small></td><td class="l3"><b>5</b><small>▲56</small></td><td class="l2"><b>2</b><small>▲18</small></td><td class="l3"><b>3</b><small>▲30</small></td></tr></tbody></table></div>
+<p class="sm2">큰 숫자는 상위 30에 든 종목 수, 빨간 ▲는 10%↑ 급등 수, 진한 색은 거래대금 큼.</p>
+<p class="src">출처: 시트 amount의 거래대금상위·이력·종목 탭, 시세 Yahoo Finance(비공식)</p></section>
+
+<section><h2><span class="no">2</span>시장에 영향을 준 주요 뉴스 <span class="badge">검색</span></h2><ul class="watch">
+<li><b>외국인 순매수가 지수를 이끌었습니다.</b> 코스피 외국인 약 9,540억 원 순매수(일부 8,056억), 기관 -9,951억, 개인 -8,448억. "외국인이 나흘간 6조 원을 담았다"는 보도(제목)도 있습니다. 반도체 대형주(삼성전자, SK하이닉스)가 상승을 이끌었다는 분석입니다.</li>
+<li><b>반도체 소재·부품·장비와 전력설비·초전도체가 강세였습니다.</b> 심텍, 이오테크닉스, 주성엔지니어링, 리노공업이 반도체 소부장을 이끌었고, 선도전기는 +30.00%(4,095원), 모비스는 상한가(3,215원)로 마감했습니다.</li>
+<li><b>코스닥은 지수보다 개별 종목 장이었습니다.</b> 외국인 +1,826억 순매수, 기관 -1,407억·개인 -385억. KBI메탈이 공시 없이 상한가(+29.85%, 5,090원), 카페24가 공시 없이 +21.75%(16,960원).</li></ul>
+<h3 style="font-size:14px;margin:14px 0 4px">주요 헤드라인</h3><ul class="watch"><li><a href="https://www.newspim.com/news/view/20261202001089" target="_blank" rel="noopener">[마감시황] 코스피, 외국인 매수에 5거래일 연속 상승…5340선 회복</a> <span class="sub">— 뉴스핌</span></li><li><a href="https://www.gukjenews.com/news/articleView.html?idxno=3770107" target="_blank" rel="noopener">코스피, 외국인 9,540억원 순매수에 5거래일 연속 상승 마감</a> <span class="sub">— 국제뉴스</span></li><li><a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=510486" target="_blank" rel="noopener">코스피, 외국인 9540억원 순매수에 5340선 상승 마감...반도체·전력설비주 강세</a> <span class="sub">— 핀포인트뉴스</span></li><li><a href="https://m.news.nate.com/view/20261202n26369" target="_blank" rel="noopener">외국인이 밀어올리는 코스피…나흘간 6조 담았다</a> <span class="sub">— 네이트뉴스</span></li><li><a href="https://view.asiae.co.kr/article/2026120215350669905" target="_blank" rel="noopener">코스닥, 0.48P 오른 732.20 마감(0.07%↑)</a> <span class="sub">— 아시아경제</span></li><li><a href="https://news.jkn.co.kr/post/1140229" target="_blank" rel="noopener">[마감분석] KBI메탈 가격제한폭까지 오르며 5090원 마감</a> <span class="sub">— 재경일보</span></li><li><a href="https://news.jkn.co.kr/post/1140232" target="_blank" rel="noopener">[마감분석] 카페24, 특별한 공시 없이 21.75% 급등 마감</a> <span class="sub">— 재경일보</span></li><li><a href="https://www.seoul.co.kr/news/economy/securities/2026/12/02/20261202500046" target="_blank" rel="noopener">[서울데이터랩] 코스닥, 장 초반 2% 넘게 상승…반도체주 강세에 746.72</a> <span class="sub">— 서울신문</span></li></ul>
+<p class="gap">확인하지 못함: 선도전기·모비스·대원전선 상한가의 이유(날짜가 맞는 기사가 없었음). 오늘 로봇·연료전지 관련 기사. 외국인 금액은 9,540억과 8,056억으로 집계 기준이 엇갈림. 수치는 마감 직후 잠정 집계.</p>
+<p class="src">출처: <a href="https://www.newspim.com/news/view/20261202001089" target="_blank" rel="noopener">뉴스핌</a> · <a href="https://www.gukjenews.com/news/articleView.html?idxno=3770107" target="_blank" rel="noopener">국제뉴스</a> · <a href="https://www.sisajournal-e.com/news/articleView.html?idxno=425490" target="_blank" rel="noopener">시사저널e</a> · <a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=510486" target="_blank" rel="noopener">핀포인트뉴스</a> · <a href="https://view.asiae.co.kr/article/2026120215350669905" target="_blank" rel="noopener">아시아경제</a> · <a href="https://www.etoday.co.kr/news/view/2655939" target="_blank" rel="noopener">이투데이</a> · <a href="https://news.jkn.co.kr/post/1140229" target="_blank" rel="noopener">재경일보(KBI메탈)</a> · <a href="https://news.jkn.co.kr/post/1140232" target="_blank" rel="noopener">재경일보(카페24)</a> · <a href="https://m.news.nate.com/view/20261202n26369" target="_blank" rel="noopener">네이트뉴스</a> · <a href="https://m.news.nate.com/view/20261202n26580" target="_blank" rel="noopener">네이트뉴스(시황)</a></p></section>
+
+<section><h2><span class="no">3</span>프로그램·기관·외인 상위 <span class="badge">시장 합계는 검색 · 종목별은 집계 전</span></h2><div class="kv"><div><small>코스피 외국인</small><b>약 +9,540억</b><span class="sub">일부 집계 8,056억</span></div><div><small>코스피 기관</small><b>약 -9,951억</b></div><div><small>코스피 개인</small><b>약 -8,448억</b></div></div>
+<p class="gap" style="font-size:14px"><b>종목별 프로그램·기관·외인 상위는 아직 비어 있습니다.</b> 시트의 foreign·inst·program 칸이 12-02 줄에 0건(19:16 확인)이어서, 21시 수집 이후에 확정됩니다. 오늘 밤 최종본이 나오면 채우겠습니다.</p>
+<ul class="watch"><li>일부 보도는 외국인 순매수 상위로 SK하이닉스와 삼성전자를 꼽았습니다.</li><li>코스닥은 외국인 +1,826억, 기관 -1,407억, 개인 -385억.</li></ul>
+<p class="src">출처: <a href="https://www.newspim.com/news/view/20261202001089" target="_blank" rel="noopener">뉴스핌</a> · <a href="https://www.gukjenews.com/news/articleView.html?idxno=3770107" target="_blank" rel="noopener">국제뉴스</a> · <a href="https://www.sisajournal-e.com/news/articleView.html?idxno=425490" target="_blank" rel="noopener">시사저널e</a> · <a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=510486" target="_blank" rel="noopener">핀포인트뉴스</a> · <a href="https://view.asiae.co.kr/article/2026120215350669905" target="_blank" rel="noopener">아시아경제</a> · <a href="https://www.etoday.co.kr/news/view/2655939" target="_blank" rel="noopener">이투데이</a></p></section>
+
+<section><h2><span class="no">4</span>거래대금 상위에 새로 들어온 종목 <span class="badge">시트 + 시세</span></h2><table class="tt"><tr><th>종목</th><th class="r">순위</th><th class="r">등락률</th><th>섹터</th><th class="r">거래대금</th></tr><tr><td><b>대원전선</b></td><td class="r">5위</td><td class="r"><span class="up">+29.95%</span></td><td>미분류</td><td class="r">3,014억</td></tr><tr><td><b>HPSP</b></td><td class="r">15위</td><td class="r"><span class="up">+4.92%</span></td><td>반도체·부품</td><td class="r">1,378억</td></tr><tr><td><b>심텍</b></td><td class="r">17위</td><td class="r"><span class="up">+3.43%</span></td><td>반도체·부품</td><td class="r">1,307억</td></tr><tr><td><b>두산</b></td><td class="r">18위</td><td class="r"><span class="up">+5.19%</span></td><td>전력설비·원전</td><td class="r">1,250억</td></tr><tr><td><b>대한전선</b></td><td class="r">20위</td><td class="r"><span class="up">+4.38%</span></td><td>미분류</td><td class="r">1,155억</td></tr><tr><td><b>산일전기</b></td><td class="r">22위</td><td class="r"><span class="up">+9.48%</span></td><td>전력설비·원전</td><td class="r">1,136억</td></tr><tr><td><b>빛과전자</b></td><td class="r">23위</td><td class="r"><span class="up">+1.93%</span></td><td>기타</td><td class="r">1,091억</td></tr></table>
+<p class="sm2">전 거래일(12-01) 상위 30에 없던 10종목 중 <b>오른 7종목</b>입니다. 하락한 3종목(성호전자 -15.31%, 하나에어로 -3.89%, 엘앤에프 -10.29%)은 뺐습니다. 등락률은 정규장 종가(야후), 거래대금은 시트의 16시 수집 값(잠정)입니다.</p></section>
+
+<section><h2><span class="no">5</span>이슈 정리 <span class="badge">집계 전</span></h2><p class="gap" style="font-size:14px"><b>12-02 텔레그램 글이 시트에 아직 없습니다</b>(이력 탭 39종목 모두 비어 있음, 19:16 확인). 21시 수집 뒤 채워집니다.</p>
+<p style="margin:10px 0 4px"><b>그동안 급등한 종목(10%↑, 이력 탭 등락률, 이유는 확인 전)</b></p>
+<p class="sub">선도전기 +30.00%, 석경에이티 +30.00%, 케이지에이 +30.00%, 대원전선우 +29.96%, 대원전선 +29.95%, 모비스 +29.90%, 파인디앤씨 +29.86%, KBI메탈 +29.85%, 에이전트AI +29.85%, 서남 +29.22%, 애니플러스 +26.67%, 비츠로테크 +26.32%, 카페24 +21.75%, 티앤이코리아 +21.75% …</p>
+<p class="sm2">12-01 텔레그램 이슈는 <a href="https://claude.ai/artifact/MpsWqU2xE2NAdoCAvdwANp" target="_blank" rel="noopener">12-01 마감 브리핑</a>에 있습니다.</p></section>
+
+<section class="notes"><h2>자료와 한계</h2><ul>
+<li><b>오늘 저녁 6시 시점의 시트 상태:</b> 순위·거래대금·등락률은 채워져 있고, 수급 칸(foreign·inst·program)과 텔레그램 글은 비어 있습니다. 그래서 3번은 시장 합계만, 5번은 "집계 전"으로 표시했습니다.</li>
+<li><b>시트 등락률이 정규장과 다릅니다.</b> 거래대금상위 탭 기준 SK하이닉스 +0.47%, 대원전선 +25.92%이고, 야후 정규장은 +2.46%, +29.95%입니다. 같은 종목의 이력 탭 값(대원전선 +29.95%)은 정규장과 같았습니다. 이 브리핑은 정규장 시세(야후)와 이력 탭 값을 썼고, 거래대금상위 탭의 거래대금은 잠정으로 봅니다. 원인은 확인하지 못했습니다.</li>
+<li><b>대원전선, 대한전선, 선도전기 등은 시트에 테마가 없어</b> 섹터 집계에서 "미분류"로 잡혔습니다. 이름은 전선·전력기기 업체로 보이지만 제가 테마를 붙이지는 않았고, 그래서 전력설비·원전 숫자는 실제보다 작게 나옵니다.</li>
+<li><b>주도 테마 집계 규칙:</b> 상위 30 중 등락률이 마이너스인 종목은 종목 수와 거래대금에서 뺐습니다(5일 모두 같은 규칙). 등락률은 야후 정규장 종가이고, 야후에서 못 찾은 4건은 시트 값을 썼습니다. 10%↑ 급등 종목은 원래 상승 종목이라 그대로입니다.</li>
+<li>시세는 야후의 비공식 일봉 주소로 읽었고 코스피·코스닥 지수는 기사와 일치했습니다.</li>
+<li>섹터 이름, 주도·부상 기준, 이야기 문단은 제가 정한 것입니다. 투자 권유가 아닙니다.</li></ul></section>
+</main>
