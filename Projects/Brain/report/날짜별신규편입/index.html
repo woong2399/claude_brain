@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신규 편입 일별 보고서</title>
+<style>
+:root{--bg:#fff;--fg:#1a1d21;--mut:#5b6470;--line:#e1e4e9;--card:#f5f6f8;--up:#d6282b;--dn:#1f5fbf;--acc:#1a1d21}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8eaed;--mut:#9aa3ae;--line:#2b2f36;--card:#1d2026;--up:#ff6b6e;--dn:#6ea8ff;--acc:#e8eaed}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:0 0 2px}
+.sub{color:var(--mut);font-size:12px;margin-bottom:10px}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+button,input{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+button{cursor:pointer}
+#strip{display:flex;align-items:flex-end;height:54px;gap:1px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+#strip i{flex:1;min-width:1px;cursor:pointer;position:relative}
+#strip i.sel{outline:2px solid var(--acc);z-index:1}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.kpi div{background:var(--card);border-radius:8px;padding:7px 10px;font-size:12px;color:var(--mut)}
+.kpi b{display:block;font-size:18px;color:var(--fg)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+th{background:var(--card);padding:4px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap}
+th.l,td.l{text-align:left}
+td.iss{white-space:normal;min-width:240px;font-size:12px;line-height:1.4}
+.th{color:var(--mut);font-size:11px;display:block}
+.no{color:var(--mut)}
+.note{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.tip{position:fixed;pointer-events:none;background:var(--fg);color:var(--bg);font-size:11px;padding:3px 7px;border-radius:5px;display:none;z-index:9}
+</style></head><body><div class="wrap">
+<h1>거래대금 상위 50 신규 편입 — 날짜별</h1>
+<div class="sub" id="sub">불러오는 중…</div>
+<div class="ctl">
+ <button id="p">◀ 이전</button><input type="date" id="dt"><button id="n">다음 ▶</button>
+ <span class="sub" id="pos" style="margin:0"></span>
+</div>
+<div id="strip" title="날짜별 평균 상승률 (막대 클릭)"></div>
+<div class="kpi" id="kpi"></div>
+<div class="tw"><table><thead><tr>
+<th>편입<br>순위</th><th class="l">종목</th><th>그날<br>등락률</th><th>거래대금<br>(억)</th><th>편입일 종가→현재</th><th>현재까지</th><th>그 사이 최고</th><th>5일</th><th>20일</th><th>60일</th><th class="l">일지 이슈 · 테마</th>
+</tr></thead><tbody id="tb"></tbody></table></div>
+<div class="note" id="note"></div>
+</div><div class="tip" id="tip"></div>
+<script>
+(function(){
+var D=[],last="",cur=0;
+var $=function(i){return document.getElementById(i)};
+function f(v,d){return v==null?"":(v>0?"+":"")+v.toFixed(d==null?1:d)+"%"}
+function cl(v){return v==null?"":v>0?"up":v<0?"dn":""}
+function nm(v){return Number(v).toLocaleString("ko-KR")}
+function txt(t,c){var s=document.createElement("td");if(c)s.className=c;s.textContent=t;return s}
+function span(t,c){var s=document.createElement("span");s.className=c;s.textContent=t;return s}
+function show(i){
+ cur=Math.max(0,Math.min(D.length-1,i));var x=D[cur];
+ $("dt").value=x.d;$("pos").textContent=(cur+1)+" / "+D.length+"일 · 직전 거래일 "+x.prev;
+ [].forEach.call($("strip").children,function(e,k){e.className=k==cur?"sel":""});
+ var k=$("kpi");k.textContent="";
+ function kp(l,v,c){var d=document.createElement("div");d.textContent=l;var b=document.createElement("b");b.textContent=v;if(c)b.className=c;d.insertBefore(b,d.firstChild);k.appendChild(d)}
+ kp("신규 편입(마이너스 제외 후)",x.m+"개");
+ kp("마이너스로 뺀 종목",x.excl+"개");
+ kp("편입가보다 오른 종목",x.m?x.up+" / "+x.m:"-");
+ kp("평균 현재까지",f(x.avg),cl(x.avg));
+ kp("최고",f(x.best),cl(x.best));
+ kp("최저",f(x.worst),cl(x.worst));
+ var tb=$("tb");tb.textContent="";
+ if(!x.e.length){var r=document.createElement("tr"),c=txt("이날은 표시할 신규 편입 종목이 없습니다.","l");c.colSpan=11;r.appendChild(c);tb.appendChild(r)}
+ x.e.forEach(function(e){
+  var r=document.createElement("tr");
+  r.appendChild(txt(e.rk));
+  var c=txt(e.n,"l");c.appendChild(span(e.c+(e.stale?" · 거래 중단/자료 끊김":""),"th"));r.appendChild(c);
+  r.appendChild(txt(f(e.pct),cl(e.pct)));
+  r.appendChild(txt(nm(e.amt)));
+  r.appendChild(txt(e.p0==null?"":nm(e.p0)+" → "+nm(e.pn)));
+  var a=txt(f(e.ret),cl(e.ret));a.style.fontWeight="700";r.appendChild(a);
+  r.appendChild(txt(e.hi==null?"":f(e.hi)+" ("+e.hid.slice(5).replace("-","/")+")",cl(e.hi)));
+  [e.r5,e.r20,e.r60].forEach(function(v){r.appendChild(txt(f(v),cl(v)))});
+  var t=txt("","l iss");
+  if(e.iss)t.appendChild(document.createTextNode(e.iss));else t.appendChild(span("일지 이슈 없음","no"));
+  if(e.th&&e.th.length)t.appendChild(span(e.th.join(", "),"th"));
+  r.appendChild(t);tb.appendChild(r)});
+ location.hash=x.d;
+}
+function pick(d){var i=D.findIndex(function(x){return x.d>=d});show(i<0?D.length-1:i)}
+fetch("days.json").then(function(r){return r.json()}).then(function(j){
+ D=j;last="2026-12-02";
+ $("sub").textContent="그날 거래대금 상위 50에 새로 들어온 종목(직전 거래일엔 상위 50 밖) · 현재 = "+last+" 종가(수정주가, 정규장) · "+D[0].d+" ~ "+D[D.length-1].d;
+ var s=$("strip"),mx=40;
+ D.forEach(function(x,i){var e=document.createElement("i"),v=x.avg==null?0:x.avg,h=Math.min(Math.abs(v),mx)/mx*26+2;
+  e.style.height=h+"px";e.style.background=v>=0?"var(--up)":"var(--dn)";e.style.marginBottom=v>=0?"27px":"0";e.style.marginTop=v>=0?"0":"27px";e.style.alignSelf=v>=0?"flex-end":"flex-start";
+  e.dataset.i=i;s.appendChild(e)});
+ s.style.alignItems="stretch";[].forEach.call(s.children,function(e){e.style.flex="1";});
+ s.onclick=function(ev){if(ev.target.dataset.i!=null)show(+ev.target.dataset.i)};
+ var tip=$("tip");
+ s.onmousemove=function(ev){var i=ev.target.dataset.i;if(i==null){tip.style.display="none";return}
+  var x=D[i];tip.textContent=x.d+" · 평균 "+f(x.avg)+" · "+x.m+"개";tip.style.display="block";tip.style.left=Math.min(ev.clientX+10,innerWidth-170)+"px";tip.style.top=(ev.clientY+14)+"px"};
+ s.onmouseleave=function(){tip.style.display="none"};
+ $("note").textContent="편입일 종가 기준 단순 가격 변화(배당·비용 제외). 그날 등락률이 0보다 작은 종목은 뺐고 그 수는 '마이너스로 뺀 종목'에 표시. '일지 이슈'는 그날 텔레그램 일지 글만이며 일지에 없는 종목은 '일지 이슈 없음'(뉴스 기사 아님). 테마는 종목 탭에 적힌 값. 투자 권유가 아님. 위 막대는 날짜별 평균 상승률(±40%로 자름).";
+ var h=location.hash.slice(1);h?pick(h):show(D.length-1);
+});
+$("p").onclick=function(){show(cur-1)};$("n").onclick=function(){show(cur+1)};
+$("dt").onchange=function(){if(this.value)pick(this.value)};
+document.addEventListener("keydown",function(e){if(e.target.tagName=="INPUT")return;if(e.key=="ArrowLeft")show(cur-1);if(e.key=="ArrowRight")show(cur+1)});
+})();
+</script></body></html>
