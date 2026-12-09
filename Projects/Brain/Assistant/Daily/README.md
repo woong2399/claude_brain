@@ -1,6 +1,6 @@
 ---
 project: Daily
-updated: 2026-11-06
+updated: 2026-12-09
 ---
 # Daily (주식 일지)
 
@@ -8,7 +8,9 @@ updated: 2026-11-06
 매일의 주식 일지를 쓰는 곳. 파일 이름은 날짜로 시작한다 (`Sessions/YYYY-MM-DD-주제.md`).
 
 ## 현재 상태
-- 보관함은 **`C:\Users\Jinwo\Documents\Obsidian\Daily`** (OneDrive 밖. 옛 `OneDrive\문서\Daily stocks` 는 휴지통). 11/02(42종목)·11/03(17종목) 입력, 종목 노트 59개, 테마 노트 18개(`Null` 포함).
+- **2026-12-09 지금 쓰는 보관함은 `C:\Users\Jinwo\Documents\Obsidian\Jinwoong_daily`** (Obsidian Sync 로 폰과 연결, 볼트 ID `63a169ed842bff34`). 구조: `일지/2026-12/2026.12.08 화요일.md`(`[[종목]] | 등락률 | 거래대금` + `- 이슈`, 1,000억 이상은 `==🔴…==`) + `종목/<종목명>.md`(속성 code·테마·관련주, 날짜별 기록이 최신 순으로 쌓임). 12/1~12/8 넣음(일지 6, 종목 281). 테마·관련주는 **일지 이슈 문장에서만** 뽑음. 규칙: [[Knowledge/옵시디언-일지-Jinwoong_daily]], 기록: [[2026-12-09-옵시디언-일지-종목노트]]
+- 아래는 11월 기록이다. 옛 `Daily` 보관함은 지금 PC 에 없다.
+- (옛) 보관함은 **`C:\Users\Jinwo\Documents\Obsidian\Daily`** (OneDrive 밖. 옛 `OneDrive\문서\Daily stocks` 는 휴지통). 11/02(42종목)·11/03(17종목) 입력, 종목 노트 59개, 테마 노트 18개(`Null` 포함).
 - **일지 형식 확정**: `- [[테마]] || [[종목(코드)]] +등락률%<br>이슈` (테마 미지정은 `[[Null]]`). 폰에 플러그인이 없어도 보이게 코어 기능만 쓰고, 직접 타이핑해서 쓴다. 자세한 규칙: [[일지-형식]]. 기록: [[2026-11-03-일지형식개편-동기화]]
 - **동기화**: Obsidian Sync 가 "Jinwoong" 원격 보관함에 연결돼 있음을 확인 (PC 화면에는 한 번도 동기화 안 됨으로 표시, 폰은 미확인). Remotely Save 플러그인은 아직 켜져 있어 겹침 위험.
 - **2026-11-04**: 일지·종목·테마 폴더를 비운(휴지통) 뒤, Surge CSV 로 일지를 만드는 스크립트 `code/csv_to_daily.py`(CSV 는 `C:\Users\Jinwo\Documents\assistant\surge\` 에서 읽음. 스크립트는 여기 한 곳에만 둠)로 11/02(48줄)·11/03(21줄)을 새로 만들었다. 테마·이슈·기사는 직접 입력. 옛 직접 입력본(42·17종목)은 휴지통. 기록: [[2026-11-04-surge-csv-일지입력]]
@@ -20,6 +22,9 @@ updated: 2026-11-06
 - **급등주 일지 화면 (2026-11-06)**: Daily 의 날짜별 JSON(`C:\Users\Jinwo\Documents\assistant\daily_data\data`)은 Assistant 의 Streamlit 클라우드 화면 `급등주 일지` 에 읽기 전용으로 나온다. **그 화면 코드는 Assistant 세션에서만 고친다**(Daily 는 데이터만). 올리기: `py C:\Users\Jinwo\Documents\assistant\src\load_daily.py --since 날짜`. 열 약속은 [[Knowledge/주식비서-클라우드화면]].
 
 ## 다음 할 일
+- **(2026-12-09) Jinwoong_daily**: 매일 넣는 절차 정하기(`surge_auto.py` 뒤 자동 / 요청 때만), 12/9 부터 이어 넣기 — `code/rebuild_obsidian.py` 는 전체를 새로 쓰므로 "새 날짜만 추가" 방식으로 바꿔야 함. 상한 30% 초과(동양2우B·프롬바이오) 원인 확인.
+- (아래는 11월 할 일, 대부분 옛 보관함 기준)
+
 0. **(2026-11-05 이어서) 날짜별 JSON**: 시트에 11/04·11/05 행 추가, 11/03~ 테마·뉴스 채우기, 11/02 밀린 테마 고치기 → "시트 다시 가져와" → `build_daily_json.py` → `load_daily.py`. 매일 절차 굳히기(Surge CSV → 텔레그램 → 시트 스냅샷 → JSON → MotherDuck). `daily_data\app.py`(로컬 시제품)를 남길지 정하기.
 1. **일지 만들기가 안 되는 정확한 증상**을 듣고 해결 (일일 노트 열기 / 템플릿 삽입 / 복사). 11/04 일지 파일이 지금 없음.
 2. 폰에서 Obsidian Sync 로 보관함 받기, 화면 확인. PC 가 "Never Synced" 인 이유 확인.
